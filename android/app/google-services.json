@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "919029625345",
+    "project_id": "mytravalyhotelsearch",
+    "storage_bucket": "mytravalyhotelsearch.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:919029625345:android:85d7f9970f3b0c17584600",
+        "android_client_info": {
+          "package_name": "com.mytravaly.hotelsearch.mytravaly_hotel_search"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "919029625345-h69vcaa7f5m83rb01ahmk77bmrqcalrb.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.mytravaly.hotelsearch.mytravaly_hotel_search",
+            "certificate_hash": "393c1268f923158192eaa0de5dcbb12a2e201f4a"
+          }
+        },
+        {
+          "client_id": "919029625345-0icjsnvsea1t54m9t37tot99r0b10ng1.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBweFN7lA1b2yCearLtwvwhti6cA42GvTc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "919029625345-0icjsnvsea1t54m9t37tot99r0b10ng1.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
