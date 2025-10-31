@@ -13,6 +13,7 @@ class LoginCubit extends Cubit<LoginState> {
   LoginCubit({required this.authCubit}) : super(const LoginState()) {
     loginForm = AuthForm.loginForm;
   }
+
   late DevEssentialFormGroup loginForm;
 
   Future<void> loginWithEmailAndPassword(BuildContext context) async {
@@ -31,6 +32,10 @@ class LoginCubit extends Cubit<LoginState> {
     } catch (error) {
       ErrorHandler.showError(error.toString());
     }
+  }
+
+  Future<void> signInWithGoogle() async {
+    await authCubit.signInWithGoogle();
   }
 
   @override

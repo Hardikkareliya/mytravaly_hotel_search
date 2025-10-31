@@ -6,6 +6,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:google_sign_in/google_sign_in.dart';
 import 'package:mytravaly_hotel_search/core/utils/error_handler.dart';
 import 'package:mytravaly_hotel_search/routes/app_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -54,6 +55,38 @@ class AuthCubit extends Cubit<AuthState> {
     }
   }
 
+  Future<void> signInWithGoogle() async {
+    try {
+      final GoogleSignIn googleSignIn = GoogleSignIn();
+      final GoogleSignInAccount? googleUser = await googleSignIn.signIn();
+
+      if (googleUser == null) {
+        return;
+      }
+      final GoogleSignInAuthentication googleAuth =
+          await googleUser.authentication;
+      final credential = GoogleAuthProvider.credential(
+        accessToken: googleAuth.accessToken,
+        idToken: googleAuth.idToken,
+      );
+      final UserCredential userCredential = await FirebaseAuth.instance
+          .signInWithCredential(credential);
+      final user = userCredential.user;
+
+      if (user != null) {
+        emit(state.copyWith(firebaseUser: user));
+        ErrorHandler.showSuccess('Signed in with Google successfully');
+        await registerDevice(
+          firebaseUser: user,
+          context: rootNavigatorKey.currentContext!,
+        );
+      }
+    } catch (e) {
+      final String message = ErrorHandler.handleFirebaseAuthError(e);
+      throw message;
+    }
+  }
+
   Future<void> registerDevice({
     User? firebaseUser,
     required BuildContext context,
@@ -69,8 +102,7 @@ class AuthCubit extends Cubit<AuthState> {
 
       if (value.statusCode == 200 || value.statusCode == 201) {
         final data = value.data;
-        if (data != null &&
-            data is Map<String, dynamic> ) {
+        if (data != null && data is Map<String, dynamic>) {
           final visitorToken = data['data']['visitorToken'] as String?;
 
           if (visitorToken != null) {
@@ -128,7 +160,6 @@ class AuthCubit extends Cubit<AuthState> {
       }
       return newState;
     } catch (e) {
-
       rethrow;
     }
   }

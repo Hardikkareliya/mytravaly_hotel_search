@@ -43,6 +43,7 @@ dependencies:
   shared_preferences: ^2.5.3
   firebase_core: ^4.0.0
   firebase_auth: ^6.0.1
+  google_sign_in: ^6.2.1
 
 
   dev_essentials:
@@ -91,7 +92,8 @@ flutter:
 
   # For details regarding adding assets from package dependencies, see
   # https://flutter.dev/to/asset-from-package
-
+  assets:
+    - assets/icons/
   # To add custom fonts to your application, add a fonts section here,
   # in this "flutter" section. Each entry in this list should have a
   # "family" key with the font family name, and a "fonts" key with a

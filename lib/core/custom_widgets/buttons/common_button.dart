@@ -17,7 +17,6 @@ class CommonButton extends HookWidget {
     this.height,
     required this.onPressed,
     this.radius = 100,
-
     this.type = CommonButtonType.Elevated,
     this.color,
     this.textColor,

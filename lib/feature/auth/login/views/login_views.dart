@@ -63,7 +63,48 @@ Widget loginWithEmailWidgets(
         ),
         const SizedBox(height: 40),
         footerLineWidgets(context, false, loginCubit, state),
+        const SizedBox(height: 20),
+        Text(
+          'OR',
+          style: Theme.of(context).textTheme.bodySmall?.copyWith(
+            fontWeight: FontWeight.normal,
+            fontSize: 12,
+            color: AppColors.darkGrey,
+          ),
+        ),
+        const SizedBox(height: 20),
+
+        signInWithGoogle(loginCubit, context),
         const SizedBox(height: 10),
+      ],
+    ),
+  );
+}
+
+Widget signInWithGoogle(LoginCubit loginCubit, BuildContext context) {
+  return DevEssentialLoadingButton.custom(
+    type: DevEssentialLoadingButtonType.Elevated,
+    color: Colors.white,
+    radius: 30,
+    padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+    borderSide: BorderSide.none,
+    onPressed: () async {
+      await loginCubit.signInWithGoogle();
+    },
+    child: Row(
+      mainAxisSize: MainAxisSize.min,
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        Image.asset('assets/icons/google.png', height: 24),
+        const SizedBox(width: 12),
+        Text(
+          'Sign in with Google',
+          style: Theme.of(context).textTheme.bodySmall?.copyWith(
+            color: AppColors.almostBlack,
+            fontSize: 12,
+            fontWeight: FontWeight.w500,
+          ),
+        ),
       ],
     ),
   );

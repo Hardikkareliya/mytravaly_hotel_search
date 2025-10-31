@@ -1,10 +1,13 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:google_sign_in/google_sign_in.dart';
 import 'package:mytravaly_hotel_search/core/utils/app_config.dart';
 import 'package:mytravaly_hotel_search/core/utils/error_handler.dart';
 import 'package:mytravaly_hotel_search/feature/common/cubit/auth_cubit.dart';
 import 'package:mytravaly_hotel_search/feature/common/models/autocomplete_response_model/autocomplete_response_model.dart';
+import 'package:mytravaly_hotel_search/feature/common/models/ui_stats/auth_state.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../routes/app_router.dart';
@@ -47,10 +50,29 @@ class HomeCubit extends Cubit<HomeState> {
     );
 
     if (shouldLogout == true) {
-      final prefs = await SharedPreferences.getInstance();
-      await prefs.clear();
-      if (context.mounted) {
-        context.go(Routes.login);
+      try {
+        await FirebaseAuth.instance.signOut();
+        final GoogleSignIn googleSignIn = GoogleSignIn();
+        if (await googleSignIn.isSignedIn()) {
+          await googleSignIn.signOut();
+        }
+
+        final prefs = await SharedPreferences.getInstance();
+        await prefs.clear();
+
+        authCubit.emit(
+          authCubit.state.copyWith(
+            authStatus: AuthStatus.UnAuthorized,
+            visitorToken: null,
+            firebaseUser: null,
+          ),
+        );
+        
+        if (context.mounted) {
+          context.go(Routes.login);
+        }
+      } catch (e) {
+        ErrorHandler.showError('Error during logout: ${e.toString()}');
       }
     }
   }
